@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A list on The Good Scroll</title>
+  <meta name="description" content="Open this scripture list in The Good Scroll." />
+  <meta name="apple-itunes-app" content="app-id=6766093032" />
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: #0a0a0c; color: #f0eee5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 360px; padding: 32px 24px; text-align: center; }
+    h1 { font-size: 22px; font-weight: 600; margin: 0 0 10px; }
+    p { color: #8a877e; font-size: 15px; line-height: 1.5; margin: 0 0 28px; }
+    a.btn {
+      display: block; padding: 14px; border-radius: 12px; font-weight: 600; font-size: 15px;
+      text-decoration: none; margin-bottom: 10px;
+    }
+    .primary { background: #7eb8da; color: #001; }
+    .ghost { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: #fff; }
+  </style>
+  <script>
+    // GitHub Pages has no rewrites, so this page doubles as the 404 for /l/<id>.
+    // Anything else that 404s goes back to the home page.
+    if (!/^\/l\//.test(location.pathname)) location.replace("/");
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Someone shared a list with you</h1>
+    <p>Open it in The Good Scroll to read every verse.</p>
+    <a class="btn primary" id="open" href="thegoodscroll://">Open in the app</a>
+    <a class="btn ghost" href="https://apps.apple.com/app/id6766093032">Get The Good Scroll</a>
+  </main>
+  <script>
+    // /l/<id> → thegoodscroll://l/<id>, for people who land here with the app
+    // installed (e.g. the link was pasted into Safari, which skips universal links).
+    var m = location.pathname.match(/\/l\/([0-9a-fA-F-]{8,})/);
+    if (m) document.getElementById("open").href = "thegoodscroll://l/" + m[1];
+  </script>
+</body>
+</html>

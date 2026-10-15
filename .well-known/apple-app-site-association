@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["JM238SWVQ8.app.thegoodscroll.app"],
+        "components": [
+          { "/": "/l/*", "comment": "Shared community lists open in the app" }
+        ]
+      }
+    ]
+  }
+}
