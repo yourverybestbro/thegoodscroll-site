@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Good Scroll</title>
+<meta name="apple-itunes-app" content="app-id=6766093032">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -223,6 +224,12 @@
     animation: fadeUp 1s ease both;
     animation-delay: 1s;
   }
+
+  /* ── STORE BUTTONS ── */
+  .store-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; position: relative; z-index: 2; }
+  .store-btn { padding: 16px 28px; min-width: 240px; text-align: center; background: var(--gold); border-radius: 2px; color: var(--navy); font-size: 11px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; transition: background 0.3s; }
+  .store-btn:hover { background: var(--gold-light); }
+  @media (max-width: 640px) { .store-btn { width: 100%; max-width: 300px; } }
 
   /* ── GOLD DIVIDER ── */
   .divider {
@@ -647,7 +654,7 @@
   <ul class="nav-links">
     <li><a href="#how">How It Works</a></li>
     <li><a href="#themes">Themes</a></li>
-    <li><a href="#waitlist">Join Waitlist</a></li>
+    <li><a href="#download">Download</a></li>
   </ul>
 </nav>
 
@@ -656,18 +663,14 @@
 
 <!-- HERO -->
 <section class="hero">
-  <p class="hero-eyebrow">Coming Soon · Free to Download</p>
+  <p class="hero-eyebrow">Now Available · Free · No Ads</p>
   <h1 class="hero-title">The Good<br><em>Scroll</em></h1>
   <p class="hero-tagline">You're going to scroll anyway. Make it count.</p>
 
-  <form class="waitlist-form" id="waitlist" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-    <input type="hidden" name="form-name" value="waitlist" />
-    <input type="hidden" name="bot-field" />
-    <input class="waitlist-input" type="email" name="email" placeholder="your@email.com" id="emailInput" required />
-    <button class="waitlist-btn" type="submit">Notify Me</button>
-  </form>
-  <p class="waitlist-note">No spam. Just the word when it drops.</p>
-  <p class="success-msg" id="successMsg">✦ You're on the list. See you soon.</p>
+  <div class="store-buttons" id="download">
+    <a class="store-btn" href="https://apps.apple.com/us/app/the-good-scroll/id6766093032">Download for iPhone</a>
+    <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.TheGoodScroll.myapp">Get it on Android</a>
+  </div>
 </section>
 
 <div class="divider"></div>
@@ -689,7 +692,6 @@
         <p class="phone-placeholder-text">"Be still, and know that I am God."</p>
         <p class="phone-placeholder-ref">Psalm 46:10 · Peace</p>
       </div>
-      <p class="phone-label">Screenshot coming soon</p>
     </div>
   </div>
   <div class="phone-mockup">
@@ -699,7 +701,6 @@
         <p class="phone-placeholder-text">"I can do all things through Christ who strengthens me."</p>
         <p class="phone-placeholder-ref" style="color: #c4a0d4;">Phil 4:13 · Strength</p>
       </div>
-      <p class="phone-label">Screenshot coming soon</p>
     </div>
   </div>
   <div class="phone-mockup">
@@ -709,7 +710,6 @@
         <p class="phone-placeholder-text">"For I know the plans I have for you, declares the Lord."</p>
         <p class="phone-placeholder-ref" style="color: #8cc48c;">Jer 29:11 · Hope</p>
       </div>
-      <p class="phone-label">Screenshot coming soon</p>
     </div>
   </div>
 </section>
@@ -738,7 +738,7 @@
 
 <!-- THEMES -->
 <section class="themes-section" id="themes">
-  <p class="section-label">14 Themes · 100+ Verses</p>
+  <p class="section-label">25 Themes · 1,000+ Verses</p>
   <div class="themes-grid">
     <span class="theme-pill">✨ Peace</span>
     <span class="theme-pill">🤝 Trust</span>
@@ -754,20 +754,28 @@
     <span class="theme-pill">🏃 Perseverance</span>
     <span class="theme-pill">🌍 Creation</span>
     <span class="theme-pill">🌱 Renewal</span>
+    <span class="theme-pill">🙌 Blessing</span>
+    <span class="theme-pill">👥 Community</span>
+    <span class="theme-pill">⚓ Faithfulness</span>
+    <span class="theme-pill">🕊️ Forgiveness</span>
+    <span class="theme-pill">🌾 Humility</span>
+    <span class="theme-pill">🛐 Prayer</span>
+    <span class="theme-pill">✝️ Salvation</span>
+    <span class="theme-pill">🧭 Guidance</span>
+    <span class="theme-pill">🪞 Identity</span>
+    <span class="theme-pill">🫂 Grief</span>
+    <span class="theme-pill">🎶 Worship</span>
   </div>
 </section>
 
 <!-- FINAL CTA -->
 <section class="cta-section">
   <h2 class="cta-title">Ready to scroll<br><em>differently?</em></h2>
-  <p class="cta-sub">Join the waitlist. Free when it launches.</p>
-  <form class="waitlist-form" style="margin: 0 auto;" name="waitlist-bottom" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-    <input type="hidden" name="form-name" value="waitlist-bottom" />
-    <input type="hidden" name="bot-field" />
-    <input class="waitlist-input" type="email" name="email" placeholder="your@email.com" id="emailInput2" required />
-    <button class="waitlist-btn" type="submit">Notify Me</button>
-  </form>
-  <p class="success-msg" id="successMsg2" style="display:none;">✦ You're on the list. See you soon.</p>
+  <p class="cta-sub">Free on iPhone and Android.</p>
+  <div class="store-buttons">
+    <a class="store-btn" href="https://apps.apple.com/us/app/the-good-scroll/id6766093032">Download for iPhone</a>
+    <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.TheGoodScroll.myapp">Get it on Android</a>
+  </div>
 
 <div style="margin-top: 48px; display: flex; justify-content: center; gap: 32px; align-items: center;">
     <a href="https://www.tiktok.com/@the.good.scrolling" target="_blank" style="font-size: 11px; letter-spacing: 3px; color: rgba(200,192,176,0.4); text-decoration: none; text-transform: uppercase; transition: color 0.3s;" onmouseover="this.style.color='#c8a052'" onmouseout="this.style.color='rgba(200,192,176,0.4)'">TikTok</a>
@@ -809,53 +817,6 @@
     `;
     starsEl.appendChild(star);
   }
-
-  // Waitlist handlers
-  function handleWaitlist(e) {
-    e.preventDefault();
-    const input = document.getElementById('emailInput');
-    const msg = document.getElementById('successMsg');
-    const note = document.querySelector('.waitlist-note');
-    if (input.value && input.value.includes('@')) {
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ 'form-name': 'waitlist', email: input.value }).toString()
-      }).catch(() => {});
-      document.getElementById('waitlist').style.display = 'none';
-      note.style.display = 'none';
-      msg.style.display = 'block';
-    } else {
-      input.style.borderColor = 'rgba(255,100,100,0.5)';
-      setTimeout(() => input.style.borderColor = 'rgba(200,160,82,0.3)', 1500);
-    }
-  }
-
-  function handleWaitlist2(e) {
-    e.preventDefault();
-    const input = document.getElementById('emailInput2');
-    const msg = document.getElementById('successMsg2');
-    if (input.value && input.value.includes('@')) {
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ 'form-name': 'waitlist-bottom', email: input.value }).toString()
-      }).catch(() => {});
-      input.closest('form').style.display = 'none';
-      msg.style.display = 'block';
-    } else {
-      input.style.borderColor = 'rgba(255,100,100,0.5)';
-      setTimeout(() => input.style.borderColor = 'rgba(200,160,82,0.3)', 1500);
-    }
-  }
-
-  // Enter key support
-  document.getElementById('emailInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter') handleWaitlist(e);
-  });
-  document.getElementById('emailInput2').addEventListener('keydown', e => {
-    if (e.key === 'Enter') handleWaitlist2(e);
-  });
 </script>
 </body>
 </html>
