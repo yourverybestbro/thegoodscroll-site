@@ -4,7 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>A list on The Good Scroll</title>
-  <meta name="description" content="Open this scripture list in The Good Scroll." />
+  <meta name="description" content="Open this scripture list in The Good Scroll. Free, no ads." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Good Scroll" />
+  <meta property="og:title" content="A scripture list on The Good Scroll" />
+  <meta property="og:description" content="Open it in the app to read every verse. Free, no ads." />
+  <meta property="og:image" content="https://thegoodscroll.app/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://thegoodscroll.app/og-image.png" />
   <meta name="apple-itunes-app" content="app-id=6766093032" />
   <style>
     :root { color-scheme: dark; }
@@ -34,12 +43,16 @@
     <h1>Someone shared a list with you</h1>
     <p>Open it in The Good Scroll to read every verse.</p>
     <a class="btn primary" id="open" href="thegoodscroll://">Open in the app</a>
-    <a class="btn ghost" href="https://apps.apple.com/app/id6766093032">Get The Good Scroll</a>
+    <a class="btn ghost" id="store" href="https://apps.apple.com/app/id6766093032">Get The Good Scroll</a>
   </main>
   <script>
     // /l/<id> → thegoodscroll://l/<id>, for people who land here with the app
     // installed (e.g. the link was pasted into Safari, which skips universal links).
     var m = location.pathname.match(/\/l\/([0-9a-fA-F-]{8,})/);
+    // Android visitors get the Google Play link; everyone else the App Store.
+    if (/android/i.test(navigator.userAgent)) {
+      document.getElementById("store").href = "https://play.google.com/store/apps/details?id=com.TheGoodScroll.myapp";
+    }
     if (m) document.getElementById("open").href = "thegoodscroll://l/" + m[1];
   </script>
 </body>
