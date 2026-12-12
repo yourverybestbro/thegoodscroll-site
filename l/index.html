@@ -43,7 +43,7 @@
   <script>
     // /l/<id> → thegoodscroll://l/<id>, for people who land here with the app
     // installed (e.g. the link was pasted into Safari, which skips universal links).
-    var m = location.pathname.match(/\/l\/([0-9a-fA-F-]{8,})/);
+    var m = location.pathname.match(/\/l\/([0-9a-fA-F-]{8,})/) || location.search.match(/[?&]id=([0-9a-fA-F-]{8,})/);
     // Android visitors get the Google Play link; everyone else the App Store.
     if (/android/i.test(navigator.userAgent)) {
       document.getElementById("store").href = "https://play.google.com/store/apps/details?id=com.TheGoodScroll.myapp";
